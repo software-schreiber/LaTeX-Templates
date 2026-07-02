@@ -1,0 +1,97 @@
+\documentclass[a4paper,open=any]{scrbook}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{relsize}
+\usepackage{hyperref}
+\usepackage{libertine}
+\usepackage{ifthen}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage[ngerman]{babel}
+\usepackage{csquotes}
+\usepackage[
+    backend=biber,
+    style=numeric
+]{biblatex}
+\addbibresource{references.bib}
+\usetikzlibrary{arrows.meta,positioning}
+
+\newcommand{\thesistitleDE}{Titel}
+\newcommand{\submissiondate}{Datum}
+\newcommand{\supervisor}{Prof. Dr. Name}
+\newcommand{\faculty}{Angewandte Informatik}
+
+\newcommand{\studies}{Bachelor Softwaredesign}
+
+\newcommand{\degree}{Bachelor of Science (B.Sc.)}
+
+\renewcommand*{\UrlFont}{\ttfamily\smaller\relax}
+\definecolor{githubcodebg}{HTML}{F6F8FA}
+\definecolor{githubcodeborder}{HTML}{D0D7DE}
+\definecolor{githubcodetext}{HTML}{24292F}
+\newtcbox{\code}{%
+  on line,
+  box align=base,
+  colback=githubcodebg,
+  colframe=githubcodeborder,
+  colupper=githubcodetext,
+  boxrule=0.25pt,
+  arc=3pt,
+  boxsep=0pt,
+  left=2.4pt,
+  right=2.4pt,
+  top=1.4pt,
+  bottom=1.2pt,
+  fontupper=\ttfamily\footnotesize\relax
+}
+\lstdefinestyle{githublisting}{%
+  basicstyle=\ttfamily\footnotesize\color{githubcodetext},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  tabsize=2
+}
+\newtcblisting{codeblock}{%
+  listing only,
+  colback=githubcodebg,
+  colframe=githubcodeborder,
+  colupper=githubcodetext,
+  boxrule=0.35pt,
+  arc=4pt,
+  left=6pt,
+  right=6pt,
+  top=6pt,
+  bottom=6pt,
+  listing options={style=githublisting}
+}
+
+\begin{document}
+\pagestyle{headings}
+\pagenumbering{roman}
+
+\input{title}
+\input{declaration}
+\input{hilfsmittel}
+
+\chapter*{Zusammenfassung}
+\addcontentsline{toc}{chapter}{Zusammenfassung}
+
+Lorem ipsum dolor sit, amet consectetur adipisicing elit. Odit dolorum dolore quo aut optio culpa mollitia. Nulla eos dolore unde repellendus consectetur earum, itaque voluptatibus alias. Exercitationem deserunt maiores inventore error a, veniam nihil similique culpa vitae, rem quas optio fugit. Laborum, laudantium atque delectus distinctio molestias consequuntur tenetur eaque dolor nesciunt? Accusamus ea et cum autem minima illum? Dicta facilis atque voluptate quibusdam illum nam, similique dolorum veritatis tenetur architecto? Laborum amet non animi mollitia exercitationem recusandae, eligendi dicta repellendus eius, blanditiis veritatis nisi praesentium quisquam sequi, expedita eum quo similique ipsum sed consectetur. Recusandae dolorem ipsum possimus corporis.
+
+\renewcommand{\contentsname}{Inhaltsangabe}
+\tableofcontents
+
+\clearpage%
+\setcounter{page}{1}
+\pagenumbering{arabic}
+\input{main}
+
+\printbibliography[title=Quellen]
+\end{document}

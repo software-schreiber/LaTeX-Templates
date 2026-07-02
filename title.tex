@@ -1,0 +1,41 @@
+\setkomafont{title}{\huge \scshape}
+\begin{titlepage}
+\begin{center}
+	{\usekomafont{subject}
+	Technische Hochschule Deggendorf\\
+	Fakultät \faculty\par}
+	\vspace{.2cm}
+{\Large Studiengang \studies\\}
+\vspace{6\baselineskip}
+{\Huge\usekomafont{title}\thesistitleDE\par}
+\vspace{6\baselineskip}
+
+\usekomafont{publishers}
+Studienarbeit im Modul XYZ
+
+	\vspace{.2cm}
+
+an der Technischen Hochschule Deggendorf\\
+\end{center}
+\vfill
+\parbox[t]{.46\textwidth}{\usekomafont{author}
+	Vorgelegt von:\\
+	{\small\begin{tabular}{@{}ll@{}}
+	Max Mustermann & 123456789\\
+	Julia Musterfrau & 123456788
+	\end{tabular}}\par
+	\ifthenelse{\equal{}{}}{}{
+	}
+	\vspace{\baselineskip}
+	Am: \submissiondate\par
+}
+\hfill
+\parbox[t]{.4\textwidth}{\usekomafont{author}
+Prüfungsleitung:\\
+\supervisor%
+
+{%
+\vspace{\baselineskip}
+}}
+\end{titlepage}
+\clearpage\par
